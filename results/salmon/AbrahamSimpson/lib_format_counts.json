@@ -1,0 +1,26 @@
+{
+  "read_files": [
+    "datos/clean/AbrahamSimpson_R1.clean.fastq.gz",
+    "datos/clean/AbrahamSimpson_R2.clean.fastq.gz"
+  ],
+  "expected_format": "ISF",
+  "compatible_fragment_ratio": 0.9984836997725549,
+  "num_compatible_fragments": 1317,
+  "num_incompatible_fragments": 2,
+  "num_assigned_fragments": 1317,
+  "num_frags_with_concordant_consistent_mappings": 380,
+  "num_frags_with_inconsistent_or_orphan_mappings": 1640,
+  "strand_mapping_bias": 1.0,
+  "IU": 0,
+  "ISF": 380,
+  "ISR": 0,
+  "OU": 0,
+  "OSF": 0,
+  "OSR": 0,
+  "MU": 0,
+  "MSF": 0,
+  "MSR": 0,
+  "U": 0,
+  "SF": 839,
+  "SR": 801
+}

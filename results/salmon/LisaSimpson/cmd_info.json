@@ -1,0 +1,15 @@
+{
+  "salmon_version": "2.13.0",
+  "index": "indice_salmon",
+  "libType": "A",
+  "output": "results/salmon/LisaSimpson",
+  "mates1": [
+    "datos/clean/LisaSimpson_R1.clean.fastq.gz"
+  ],
+  "mates2": [
+    "datos/clean/LisaSimpson_R2.clean.fastq.gz"
+  ],
+  "unmatedReads": [],
+  "threads": 4,
+  "sketch": false
+}

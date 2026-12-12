@@ -1,0 +1,6 @@
+Sample	salmon-percent_mapped	salmon-num_mapped	salmon-library_types	salmon-compatible_fragment_ratio	salmon-strand_mapping_bias
+AbrahamSimpson	99.8483699772555	0.001317	ISF	99.84836997725549	1.0
+BartSimpson	99.8492840994725	0.001325	ISF	99.84928409947248	1.0
+HomerSimpson	99.92418498862774	0.001318	ISF	99.92418498862776	1.0
+LisaSimpson	99.54510993176649	0.001313	ISF	99.54510993176649	1.0
+MaggieSimpson	99.69856819894498	0.001323	ISF	99.698568198945	1.0
