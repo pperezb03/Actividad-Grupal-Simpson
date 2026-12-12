@@ -1,0 +1,22 @@
+name: rnaseq_obesidad
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base=4.3
+  - bioconductor-org.hs.eg.db
+  - bioconductor-enhancedvolcano
+  - r-ggplot2
+  - bioconductor-deseq2
+  - r-tidyverse
+  - bioconductor-tximport
+  - r-languageserver
+  - r-pheatmap
+  - bioconductor-clusterprofiler
+  - fastqc
+  - multiqc
+  - unzip
+  - salmon
+  - python=3.10
+  - fastp
