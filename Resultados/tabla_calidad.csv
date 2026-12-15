@@ -1,0 +1,11 @@
+"muestra","grupo","etapa","pares","q30","mapeo"
+"Abraham","Obeso 1","Lecturas crudas",1256,94.1083,100
+"Abraham","Obeso 1","Tras filtrado (fastp)",1256,94.2073,100
+"Homer","Obeso 1","Lecturas crudas",1256,94.1049,100
+"Homer","Obeso 1","Tras filtrado (fastp)",1256,94.2181,100
+"Bart","Normopeso","Lecturas crudas",1264,94.2265,100
+"Bart","Normopeso","Tras filtrado (fastp)",1263,94.3259,100
+"Lisa","Normopeso","Lecturas crudas",1256,93.8109,100
+"Lisa","Normopeso","Tras filtrado (fastp)",1255,93.9248,100
+"Maggie","Normopeso","Lecturas crudas",1264,94.1207,100
+"Maggie","Normopeso","Tras filtrado (fastp)",1264,94.2337,100
