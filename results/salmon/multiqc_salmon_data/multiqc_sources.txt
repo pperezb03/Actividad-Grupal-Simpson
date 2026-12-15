@@ -4,3 +4,4 @@ Salmon	all_sections	LisaSimpson	/home/usuario/Act2Grupal/Actividad-Grupal-Simpso
 Salmon	all_sections	BartSimpson	/home/usuario/Act2Grupal/Actividad-Grupal-Simpson/results/salmon/BartSimpson/libParams/flenDist.txt
 Salmon	all_sections	HomerSimpson	/home/usuario/Act2Grupal/Actividad-Grupal-Simpson/results/salmon/HomerSimpson/libParams/flenDist.txt
 Salmon	all_sections	AbrahamSimpson	/home/usuario/Act2Grupal/Actividad-Grupal-Simpson/results/salmon/AbrahamSimpson/libParams/flenDist.txt
+Snippy	snippy	multiqc	/home/usuario/Act2Grupal/Actividad-Grupal-Simpson/results/salmon/multiqc_salmon_data/multiqc.log

@@ -1,0 +1,6 @@
+Sample	Passed Filter	Low Quality	Too Many N	Low Complexity	Too Short	Too Long
+AbrahamSimpson	2512.0	0.0	0.0	nan	0.0	0.0
+BartSimpson	2526.0	0.0	0.0	nan	2.0	0.0
+HomerSimpson	2512.0	0.0	0.0	nan	0.0	0.0
+LisaSimpson	2510.0	0.0	0.0	nan	2.0	0.0
+MaggieSimpson	2528.0	0.0	0.0	nan	0.0	0.0

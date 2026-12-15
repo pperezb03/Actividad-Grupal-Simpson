@@ -1,0 +1,7 @@
+Module	Section	Sample Name	Source
+fastp	all_sections	AbrahamSimpson	/home/usuario/Act2Grupal/Actividad-Grupal-Simpson/results/fastp/AbrahamSimpson_fastp.json
+fastp	all_sections	BartSimpson	/home/usuario/Act2Grupal/Actividad-Grupal-Simpson/results/fastp/BartSimpson_fastp.json
+fastp	all_sections	HomerSimpson	/home/usuario/Act2Grupal/Actividad-Grupal-Simpson/results/fastp/HomerSimpson_fastp.json
+fastp	all_sections	LisaSimpson	/home/usuario/Act2Grupal/Actividad-Grupal-Simpson/results/fastp/LisaSimpson_fastp.json
+fastp	all_sections	MaggieSimpson	/home/usuario/Act2Grupal/Actividad-Grupal-Simpson/results/fastp/MaggieSimpson_fastp.json
+Snippy	snippy	multiqc	/home/usuario/Act2Grupal/Actividad-Grupal-Simpson/results/fastp/multiqc_fastp_resumen_data/multiqc.log

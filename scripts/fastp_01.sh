@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-FASTQ_DIR="datos/TallerGrupal_Ficheros/Fastqs"
+FASTQ_DIR="datos/paired"
 OUT_CLEAN="datos/clean"
 OUT_REPORT="results/fastp"
 

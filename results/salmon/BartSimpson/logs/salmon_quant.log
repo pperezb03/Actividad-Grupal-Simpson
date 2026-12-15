@@ -1,10 +1,10 @@
 salmon (rust port, reads mode) v2.13.0
-start: Sat Dec 12 12:20:22 2026
-end:   Sat Dec 12 12:20:23 2026
+start: Tue Dec 15 17:36:20 2026
+end:   Tue Dec 15 17:36:21 2026
 library type: A
 mapping type: mapping
-observed fragments: 1327
-mapped fragments: 1325
-mapping rate: 99.8493%
-number of equivalence classes: 435
-fragment length mean (sd): 158.62 (65.67)
+observed fragments: 1263
+mapped fragments: 1263
+mapping rate: 100.0000%
+number of equivalence classes: 233
+fragment length mean (sd): 150.27 (29.10)
