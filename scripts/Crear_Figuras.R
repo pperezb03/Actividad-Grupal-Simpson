@@ -7,7 +7,7 @@
 # entienden por sí solas: título, subtítulo con el diseño y una nota al pie
 # con el método y los umbrales usados.
 #
-# Uso (desde la carpeta del proyecto):  Rscript scripts/figuras_01.R
+# Uso (desde la carpeta del proyecto):  Rscript scripts/figuras_final.R
 # ==============================================================================
 
 options(bitmapType = "cairo")
@@ -45,8 +45,11 @@ COL_NS    <- "#C8C8C8"
 # Texto común de las notas al pie
 NOTA_DISENO <- "n = 2 Obeso 1 (Abraham, Homer) frente a n = 3 Normopeso (Bart, Lisa, Maggie)."
 
+# Tipografía sin serifa del sistema (Arial en Windows, Helvetica en Mac, DejaVu en Linux)
+FUENTE <- "sans"
+
 theme_poster <- function(base_size = 14) {
-  theme_minimal(base_size = base_size) +
+  theme_minimal(base_size = base_size, base_family = FUENTE) +
     theme(
       plot.title.position   = "plot",   # alinea título y subtítulo con el borde: nunca se cortan por la izquierda
       plot.caption.position = "plot",
@@ -67,7 +70,7 @@ theme_poster <- function(base_size = 14) {
       panel.border     = element_rect(color = "grey70", fill = NA, linewidth = 0.6),
       panel.spacing    = unit(14, "pt"),
       strip.background = element_rect(fill = "grey96", color = "grey70", linewidth = 0.6),
-      strip.text       = element_text(face = "bold", color = "grey10", size = rel(0.85),
+      strip.text       = element_text(face = "bold", color = "grey10", size = rel(0.8),
                                       margin = margin(5, 4, 5, 4)),
       legend.position  = "bottom",
       legend.title     = element_text(face = "bold", size = rel(0.85)),
@@ -85,6 +88,9 @@ guardar_ggplot <- function(plot_obj, nombre_base, w, h) {
   ggsave(file.path("Figuras", paste0(nombre_base, ".pdf")),
          plot = plot_obj, width = w, height = h, units = "in", device = cairo_pdf, bg = "white")
 }
+
+# Parte un texto largo en varias líneas para que nunca se salga de la figura
+envolver <- function(x, ancho = 70) paste(strwrap(x, width = ancho), collapse = "\n")
 
 # Formatea p-valores al estilo de artículo: 6,7 × 10⁻⁹ -> "6.7e-09" legible
 formato_p <- function(p) {
@@ -156,8 +162,8 @@ if (!is.null(qc)) {
   qc$muestra_x <- factor(qc$muestra, levels = nombres_cortos)
 
   M1 <- "A. Pares de lecturas"
-  M2 <- "B. Bases con calidad ≥ Q30 (%)"
-  M3 <- "C. Lecturas asignadas por Salmon (%)"
+  M2 <- "B. Bases ≥ Q30 (%)"
+  M3 <- "C. Asignación Salmon (%)"
   qc_long <- unique(rbind(
     data.frame(muestra_x = qc$muestra_x, etapa = qc$etapa, medida = M1, valor = qc$pares),
     data.frame(muestra_x = qc$muestra_x, etapa = qc$etapa, medida = M2, valor = qc$q30),
@@ -175,7 +181,7 @@ if (!is.null(qc)) {
     geom_col(position = ancho_dodge, width = 0.75, color = "white", linewidth = 0.3) +
     geom_text(aes(label = etq), position = ancho_dodge, angle = 90, hjust = -0.12,
               size = 2.9, color = "grey20") +
-    facet_wrap(~medida, scales = "free_y") +
+    facet_wrap(~medida, scales = "free_y", labeller = label_wrap_gen(width = 20)) +
     scale_fill_manual(values = c("Lecturas crudas" = "#9AA3AA",
                                  "Tras filtrado (fastp)" = "#009E73",
                                  "Asignación (Salmon)" = "#CC79A7"),
@@ -183,17 +189,17 @@ if (!is.null(qc)) {
     scale_y_continuous(expand = expansion(mult = c(0, 0.28)),
                        labels = function(x) format(x, big.mark = " ", scientific = FALSE, trim = TRUE)) +
     labs(
-      title    = "Control de calidad de las lecturas y cuantificación",
-      subtitle = "Profundidad y calidad antes y después del filtrado, y tasa de asignación al transcriptoma",
+      title    = "Control de calidad y cuantificación",
+      subtitle = envolver("Profundidad y calidad de las lecturas antes y después del filtrado, y tasa de asignación al transcriptoma", 80),
       x = NULL, y = NULL,
-      caption  = paste0(NOTA_DISENO,
-                        "\nfastp: recorte por ventana deslizante (Q20) y longitud mínima de 35 pb. ",
-                        "Salmon: pseudoalineamiento de las lecturas filtradas frente al transcriptoma de referencia.")
+      caption  = paste(NOTA_DISENO,
+                       "fastp: recorte por ventana deslizante (Q20), longitud mínima 35 pb.",
+                       "Salmon: pseudoalineamiento de las lecturas filtradas.", sep = "\n")
     ) +
     theme_poster(13) +
     theme(axis.text.x = element_text(angle = 35, hjust = 1, vjust = 1))
 
-  guardar_ggplot(p_qc, "fig1_calidad_QC", w = 11, h = 5.4)
+  guardar_ggplot(p_qc, "fig1_calidad_QC", w = 12, h = 6.2)
 } else {
   cat("Aviso: no se encuentran los JSON de fastp/Salmon en results/; se omite la Fig. 1.\n")
 }
@@ -247,9 +253,9 @@ n_sube <- sum(res_plot$Estado == ETQ_SUBE)
 n_baja <- sum(res_plot$Estado == ETQ_BAJA)
 n_ns   <- sum(res_plot$Estado == ETQ_NS)
 etq_leyenda <- setNames(
-  c(paste0(ETQ_SUBE, " (n = ", n_sube, ")"),
-    paste0(ETQ_BAJA, " (n = ", n_baja, ")"),
-    paste0(ETQ_NS,   " (n = ", n_ns,   ")")),
+  c(paste0("Mayor expresión\nen ", GRUPO_OBESO, " (n = ", n_sube, ")"),
+    paste0("Menor expresión\nen ", GRUPO_OBESO, " (n = ", n_baja, ")"),
+    paste0("No significativo\n(n = ", n_ns, ")")),
   c(ETQ_SUBE, ETQ_BAJA, ETQ_NS)
 )
 colores_volcano <- setNames(c(COL_SUBE, COL_BAJA, COL_NS), c(ETQ_SUBE, ETQ_BAJA, ETQ_NS))
@@ -274,23 +280,27 @@ p_vol <- ggplot(res_plot, aes(x = log2FoldChange, y = neg_log10_p, color = Estad
     segment.color = "grey40", segment.size = 0.4, max.overlaps = Inf, show.legend = FALSE
   ) +
   annotate("text", x = max_x * 0.98, y = 0.15, hjust = 1, vjust = 0, size = 3.4,
-           color = COL_SUBE, fontface = "italic", label = paste0("Más expresado en ", GRUPO_OBESO, " →")) +
+           color = COL_SUBE, fontface = "italic", label = paste0("Mayor expresión en ", GRUPO_OBESO)) +
   annotate("text", x = -max_x * 0.98, y = 0.15, hjust = 0, vjust = 0, size = 3.4,
-           color = COL_BAJA, fontface = "italic", label = paste0("← Más expresado en ", GRUPO_NORMO)) +
+           color = COL_BAJA, fontface = "italic", label = paste0("Mayor expresión en ", GRUPO_NORMO)) +
   scale_x_continuous(limits = c(-max_x, max_x), breaks = seq(-max_x, max_x, by = 1)) +
   scale_y_continuous(limits = c(0, max_y), expand = expansion(mult = c(0, 0.02))) +
   guides(color = guide_legend(ncol = 1, override.aes = list(size = 4))) +
   labs(
-    title    = paste0("Expresión diferencial: ", GRUPO_OBESO, " frente a ", GRUPO_NORMO),
-    subtitle = paste0("DESeq2 (prueba de Wald) sobre ", nrow(res_plot), " genes analizados"),
+    title    = "Expresión diferencial",
+    subtitle = paste0(GRUPO_OBESO, " frente a ", GRUPO_NORMO, "\nDESeq2 (prueba de Wald), ",
+                      nrow(res_plot), " genes analizados"),
     x = expression(bold(log[2] ~ "(fold change)")),
     y = expression(bold(-log[10] ~ "(p-valor ajustado)")),
-    caption = paste0("Líneas discontinuas: ", TXT_UMBRALES, ".\n", NOTA_DISENO)
+    caption = paste0(envolver(paste0("Líneas discontinuas: ", TXT_UMBRALES, "."), 75),
+                     "\n", NOTA_DISENO)
   ) +
   theme_poster(14) +
-  theme(legend.position = "right", legend.justification = "top")
+  theme(legend.position = "right", legend.justification = "top",
+        legend.text = element_text(size = rel(0.85), lineheight = 1.05),
+        legend.key.spacing.y = unit(8, "pt"))
 
-guardar_ggplot(p_vol, "fig3_volcano", w = 10, h = 6.4)
+guardar_ggplot(p_vol, "fig3_volcano", w = 10, h = 7)
 
 # ------------------------------------------------------------------------------
 # Figura 4. Heatmap de los DEGs (Z-score por gen)
@@ -338,7 +348,7 @@ if (nrow(sig) >= 2) {
   invisible(dev.off())
 
   margen   <- 0.3
-  ancho_hm <- max(ancho_cuerpo + 2 * margen, 7)
+  ancho_hm <- max(ancho_cuerpo + 2 * margen, 7.5)
   altos    <- c(0.45, 0.55, alto_cuerpo + 0.1, 0.85)   # título, subtítulo, heatmap, nota
   alto_hm  <- sum(altos) + 0.2
 
@@ -347,8 +357,8 @@ if (nrow(sig) >= 2) {
              gp = gpar(fontsize = tam, col = col, fontface = cara, lineheight = 1.1))
   }
   titulo <- texto_izq("Expresión de los genes diferenciales", 18, cara = "bold")
-  subt   <- texto_izq(paste0("Z-score por gen sobre log2(conteos normalizados + 1) en los ",
-                             nrow(sig), " DEGs.\nRojo: por encima de la media del gen; azul: por debajo."),
+  subt   <- texto_izq(paste0(nrow(sig), " DEGs · Z-score por gen de log2(conteos normalizados + 1)\n",
+                             "Rojo: por encima de la media del gen; azul: por debajo"),
                       11.5, col = "grey30")
   nota   <- texto_izq(paste0("DEGs: ", TXT_UMBRALES, ".\n",
                              "Agrupamiento jerárquico: distancia euclídea, enlace completo.\n", NOTA_DISENO),
@@ -395,7 +405,7 @@ if (nrow(sig) >= 1) {
 
   n_cols  <- min(3, nrow(sig))
   n_rows  <- ceiling(nrow(sig) / n_cols)
-  ancho_bar <- max(7, n_cols * 3.6)
+  ancho_bar <- max(7.5, n_cols * 3.8)
   alto_bar  <- 2.2 + n_rows * 3.1
 
   p_bar <- ggplot(datos_barras, aes(x = persona, y = conteos, fill = grupo)) +
@@ -406,7 +416,7 @@ if (nrow(sig) >= 1) {
     scale_fill_manual(values = COLORES_GRUPO, name = "Grupo") +
     scale_y_continuous(expand = expansion(mult = c(0, 0.2))) +
     labs(
-      title    = "Expresión de los genes diferenciales en cada individuo",
+      title    = "Expresión de los DEGs por individuo",
       subtitle = "Conteos normalizados por DESeq2 (factores de tamaño)",
       x = NULL, y = "Conteos normalizados",
       caption  = paste0("log2FC > 0: mayor expresión en ", GRUPO_OBESO,
@@ -414,7 +424,7 @@ if (nrow(sig) >= 1) {
     ) +
     theme_poster(13) +
     theme(axis.text.x = element_text(angle = 35, hjust = 1, vjust = 1),
-          strip.text  = element_text(face = "bold", size = 10.5, lineheight = 1.05))
+          strip.text  = element_text(face = "bold", size = 10, lineheight = 1.05))
 
   guardar_ggplot(p_bar, "fig5_expresion_por_persona", w = ancho_bar, h = alto_bar)
 
